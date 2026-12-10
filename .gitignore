@@ -1,0 +1,6 @@
+config/
+database*.sql
+admin.php
+index.php
+.htaccess
+README.txt
