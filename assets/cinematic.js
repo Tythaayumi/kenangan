@@ -197,10 +197,11 @@
     }
     if (!s || !s.el) return;
 
-    s.videos.forEach(function (v) { prerollVideo(s, v); });
     s.el.classList.remove('is-leaving', 'tr-fade', 'tr-iris', 'tr-sweep', 'tr-zoom');
     void s.el.offsetWidth; // restart animasi
+    // Tampilkan scene lebih dulu agar browser HP mengizinkan video diputar (visibility: visible)
     s.el.classList.add('is-active', 'tr-' + (s.tr || 'fade'));
+    s.videos.forEach(function (v) { prerollVideo(s, v); });
     if (prev) playFx(s.fx || ['glow']);
     captionHidden = false;
     captionStep = -1;
@@ -339,16 +340,27 @@
 
     var s = SCENES[idx];
 
-    // Pre-roll video berikutnya agar transisi mulus
+    // Pastikan video di scene aktif tetap berjalan (jika sempat tertunda buffering di HP)
+    if (s && s.videos && !paused) {
+      var perfNow = performance.now();
+      s.videos.forEach(function (v) {
+        if (v.paused && !v.ended && v.readyState >= 2) {
+          var lastTry = Number(v.dataset.lastTry || 0);
+          if (perfNow - lastTry > 350) {
+            v.dataset.lastTry = String(perfNow);
+            v.playbackRate = VIDEO_RATE;
+            var pr = v.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          }
+        }
+      });
+    }
+
+    // Pre-roll video berikutnya agar dekoder siap & transisi mulus
     var next = SCENES[idx + 1];
     if (next && next.videos && next.videos.length && t >= next.start - PREROLL) {
       next.videos.forEach(function (v) {
-        if (v.dataset.started !== '1') {
-          v.dataset.started = '1';
-          try { v.currentTime = 0; } catch (e) {}
-          v.playbackRate = VIDEO_RATE;
-        }
-        if (!paused && v.paused && t >= next.start - 0.25) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (v.readyState === 0) { try { v.load(); } catch (e) {} }
       });
     }
 
@@ -548,6 +560,9 @@
   if (skip && fab) skip.addEventListener('click', function () { fab.classList.remove('is-hidden'); });
   var intro = document.getElementById('intro-overlay');
   if (fab && intro && intro.classList.contains('hidden')) fab.classList.remove('is-hidden');
+
+  // Mulai preload scene & video sejak halaman dibuka agar siap saat film mulai
+  buildScenes();
 
   window.playCinematic = startFilm;
   window.spawnFlowerShower = spawnFlowerShower;
