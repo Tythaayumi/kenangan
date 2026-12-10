@@ -98,12 +98,17 @@
       } else if (s.type === 'video') {
         el.innerHTML =
           '<div class="cine-video-bg" aria-hidden="true"></div>' +
-          '<div class="cine-frame"><video class="cine-media" src="' + s.src + '" muted playsinline preload="auto" disablepictureinpicture></video></div>';
+          '<div class="cine-frame"><video class="cine-media" src="' + s.src + '" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>';
       }
       stage.appendChild(el);
       s.el = el;
       s.videos = Array.prototype.slice.call(el.querySelectorAll('video'));
       s.videos.forEach(function (v) {
+        v.muted = true;
+        v.playsInline = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
         v.load();
         v.defaultPlaybackRate = VIDEO_RATE;
         v.playbackRate = VIDEO_RATE;
@@ -485,6 +490,8 @@
     var t = now();
     try { audio.currentTime = t; } catch (e) {}
     audio.volume = 0;
+    var s = SCENES[activeIndex];
+    if (s && s.videos) s.videos.forEach(function (v) { if (v.paused) v.play().catch(function () {}); });
     var p = audio.play();
     if (p && p.then) {
       p.then(function () {
