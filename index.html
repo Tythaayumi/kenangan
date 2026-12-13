@@ -742,6 +742,222 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animation: none;
       }
     }
+
+    /* ================= Tumpukan Polaroid Interaktif ================= */
+    .polaroid-board {
+      position: relative;
+      min-height: 470px;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 178, 187, 0.22), transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(139, 62, 75, 0.14), transparent 55%),
+        radial-gradient(rgba(139, 62, 75, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      border: 1px solid rgba(139, 62, 75, 0.16);
+      padding: 20px;
+    }
+    html.dark .polaroid-board {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 178, 187, 0.12), transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(139, 62, 75, 0.22), transparent 55%),
+        radial-gradient(rgba(255, 178, 187, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      border-color: rgba(255, 178, 187, 0.18);
+    }
+
+    .polaroid-card {
+      position: absolute;
+      left: var(--px, 12%);
+      top: var(--py, 12%);
+      width: 205px;
+      height: 256px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1100px;
+      transform: rotate(var(--rot, 0deg)) scale(1);
+      transition:
+        left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease;
+      text-align: left;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.04);
+    }
+    .polaroid-card.is-waiting {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-75px) rotate(calc(var(--rot, 0deg) * 1.8)) scale(1.12);
+    }
+    .polaroid-card.is-dropped {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-card.is-flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 6px;
+      background: #FFFDFB;
+      border: 1px solid rgba(139, 62, 75, 0.16);
+      box-shadow: 0 14px 32px rgba(54, 18, 28, 0.16), 0 2px 6px rgba(54, 18, 28, 0.08);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    html.dark .polaroid-face {
+      background: #27181E;
+      border-color: rgba(255, 178, 187, 0.22);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .polaroid-photo-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #F4E6E8;
+    }
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .polaroid-num {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(24, 10, 14, 0.58);
+      color: #FFF0F1;
+      backdrop-filter: blur(4px);
+    }
+    .polaroid-foot {
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+    }
+    .polaroid-cap {
+      font-size: 13.5px;
+      line-height: 1.25;
+      color: #3D1D24;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html.dark .polaroid-cap { color: #FCE8EC; }
+    .polaroid-flip-hint {
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9A5C67;
+    }
+    html.dark .polaroid-flip-hint { color: #E4A8B2; }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #FFF7F8 0%, #FDECEF 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px 15px;
+      gap: 8px;
+    }
+    html.dark .polaroid-back {
+      background: linear-gradient(155deg, #2D1820 0%, #1F1116 100%);
+    }
+    .polaroid-back-tag {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8B3E4B;
+    }
+    html.dark .polaroid-back-tag { color: #FFB2BB; }
+    .polaroid-back-title {
+      font-size: 16px;
+      line-height: 1.25;
+      color: #3D1D24;
+      margin: 0;
+    }
+    html.dark .polaroid-back-title { color: #FFF0F1; }
+    .polaroid-back-rule {
+      width: 36px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: rgba(139, 62, 75, 0.35);
+    }
+    .polaroid-back-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #5C3840;
+      margin: 0;
+    }
+    html.dark .polaroid-back-text { color: #EBD2D7; }
+    .polaroid-back-heart {
+      font-size: 18px;
+      color: #8B3E4B;
+      margin-top: 4px;
+    }
+    html.dark .polaroid-back-heart { color: #FFB2BB; }
+
+    /* Mobile: Grid 2 kolom miring rapi agar semua polaroid mudah diketuk */
+    @media (max-width: 640px) {
+      .polaroid-board {
+        min-height: 360px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 16px 12px;
+        align-items: start;
+      }
+      .polaroid-card {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        height: 224px;
+        transform: rotate(calc(var(--rot, 0deg) * 0.45));
+      }
+      .polaroid-card:last-child {
+        grid-column: 1 / -1;
+        width: 66%;
+        margin: 0 auto;
+      }
+      .polaroid-card:hover {
+        transform: rotate(0deg) scale(1.02);
+      }
+      .polaroid-card.is-waiting {
+        transform: translateY(-28px) scale(0.92);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .polaroid-card, .polaroid-inner { transition: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-primary-container selection:text-light-on-primary relative">
@@ -938,6 +1154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#ruang-spesial" class="mobile-nav-link rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-3 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Ruang Kecil</a>
           <a href="#bucket-list" class="mobile-nav-link rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-3 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Bucket List</a>
           <a href="#hitung-mundur" id="replay-intro-mobile" class="mobile-nav-link rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-3 py-2 font-label text-label-sm text-light-primary hover:bg-light-surface-container">Hitung Mundur</a>
+          <a href="#polaroid-kenangan" class="mobile-nav-link col-span-2 rounded-md border border-light-primary/35 bg-light-secondary-container/55 px-3 py-2 font-label text-label-sm text-light-primary hover:bg-light-secondary-container text-center">Tumpukan Polaroid ♪</a>
         </div>
       </div>
     </header>
@@ -968,6 +1185,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie</span>
                 <span data-design-text-token="label-lg">Putar film kenangan</span>
               </button>
+
+              <a href="#polaroid-kenangan" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-primary/40 bg-light-surface-container-lowest/90 text-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-secondary-container/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+                <span data-design-text-token="label-lg">Polaroid ♪</span>
+              </a>
 
               <!-- COMPONENT: button-secondary -->
               <button id="open-gallery-book" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
@@ -1079,6 +1301,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
                           </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Tumpukan Polaroid Interaktif Section -->
+      <section id="polaroid-kenangan" class="max-w-5xl mx-auto px-page-margin pb-gutter-xl md:pb-section">
+        <audio id="polaroid-audio" src="assets/lagu-highlight.mp3" preload="auto"></audio>
+        <div class="scroll-reveal rounded-lg bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-widest">Polaroid Musik • 00:39</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">Tumpukan Polaroid Interaktif</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Putar lagunya untuk melihat polaroid jatuh satu per satu mengikuti irama, lalu ketuk foto mana saja untuk membaliknya dan membaca catatan kecil di belakangnya.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="polaroid-play-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-md hover:bg-light-primary-container transition-colors">
+                <span id="polaroid-play-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span id="polaroid-play-label">Putar &amp; jatuhkan polaroid</span>
+              </button>
+              <button id="polaroid-shuffle-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shuffle</span>
+                <span>Acak</span>
+              </button>
+              <button id="polaroid-show-all" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors">
+                <span>Tampilkan semua</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar Lagu 39 Detik -->
+          <div class="flex flex-col gap-1.5">
+            <div class="w-full h-1.5 rounded-full bg-light-outline-variant/50 overflow-hidden">
+              <div id="polaroid-progress-fill" class="h-full w-0 rounded-full bg-light-primary transition-[width] duration-150"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 font-mono text-mono-sm text-light-on-surface-variant">
+              <span id="polaroid-status" class="truncate">Ketuk polaroid mana saja untuk melihat catatan di baliknya.</span>
+              <span id="polaroid-time" class="shrink-0 tabular-nums">00:00 / 00:39</span>
+            </div>
+          </div>
+
+          <!-- Meja Tumpukan Polaroid -->
+          <div id="polaroid-stage" class="polaroid-board" aria-label="Meja tumpukan polaroid interaktif"></div>
         </div>
       </section>
 
@@ -1318,7 +1581,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
                 <span id="ipad-terkumpul">Rp 0</span>
-                <span>Target Rp 8.000.000</span>
+                <span>Target Rp 10.000.000</span>
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5 pt-2">
@@ -1365,14 +1628,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </form>
 
           <div id="balasan-list" class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-                                        <div class="rounded-md bg-light-surface-container-low/75 border border-light-outline-variant p-gutter-md flex flex-col gap-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-title text-title-md text-light-on-surface">Fathan</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant">09 Dec 2026, 23:19</span>
-                </div>
-                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">maacii yaa</p>
-              </div>
-                                    </div>
+                        <p id="balasan-empty" class="font-body text-body-sm text-light-on-surface-variant italic">Belum ada balasan. Jadilah yang pertama menulis di sini.</p>
+                      </div>
         </article>
 
         <!-- Kuis Mini Santai -->
@@ -1410,7 +1667,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-mono-sm text-light-primary uppercase tracking-widest">Bucket List Bersama</span>
               <h3 class="font-headline text-headline-md text-light-on-surface">Hal-hal kecil yang ingin dilakukan</h3>
             </div>
-            <span id="bucket-count" class="font-mono text-mono-sm text-light-on-surface-variant">2 / 5 tercapai</span>
+            <span id="bucket-count" class="font-mono text-mono-sm text-light-on-surface-variant">2 / 4 tercapai</span>
           </div>
 
           <div id="bucket-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1429,10 +1686,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                         <button type="button" data-bucket-id="4" data-bucket-done="1" class="bucket-item-btn text-left rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-gutter-md py-gutter-sm flex items-center gap-3 hover:bg-light-surface-container transition-colors">
               <span class="bucket-check material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
               <span class="bucket-text font-body text-body-sm text-light-on-surface line-through opacity-60">Ngerayain waktu target iPad-nya tercapai</span>
-            </button>
-                        <button type="button" data-bucket-id="5" data-bucket-done="0" class="bucket-item-btn text-left rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-gutter-md py-gutter-sm flex items-center gap-3 hover:bg-light-surface-container transition-colors">
-              <span class="bucket-check material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">radio_button_unchecked</span>
-              <span class="bucket-text font-body text-body-sm text-light-on-surface ">asing</span>
             </button>
                       </div>
 
@@ -2320,7 +2573,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
-      var ipadTargetVal = 8000000;
+      var ipadTargetVal = 10000000;
       var ipadLocalVal = 0;
       if (isStaticHost) {
         try {
@@ -2601,7 +2854,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
   <script src="assets/ambient-bg.js"></script>
+  <script src="assets/cinematic.js"></script>
   <script src="assets/cinematic.js?v=2"></script>
+  <script src="assets/polaroid.js"></script>
 
 
 </body></html>
