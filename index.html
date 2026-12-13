@@ -743,220 +743,200 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    /* ================= Tumpukan Polaroid Interaktif ================= */
-    .polaroid-board {
-      position: relative;
-      min-height: 470px;
-      border-radius: 20px;
+    /* ================= Langit Malam & Bintang Harapan (Spotify Style) ================= */
+    .sp-card {
+      border-radius: 24px;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(255, 178, 187, 0.22), transparent 52%),
-        radial-gradient(circle at 82% 78%, rgba(139, 62, 75, 0.14), transparent 55%),
-        radial-gradient(rgba(139, 62, 75, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 22px 22px;
-      border: 1px solid rgba(139, 62, 75, 0.16);
-      padding: 20px;
+      background: linear-gradient(155deg, #2A1324 0%, #150B16 52%, #0E0810 100%);
+      border: 1px solid rgba(255, 178, 187, 0.22);
+      box-shadow: 0 24px 60px rgba(18, 6, 18, 0.36), 0 0 0 1px rgba(255, 240, 244, 0.05) inset;
+      color: #FFF5F7;
     }
-    html.dark .polaroid-board {
-      background:
-        radial-gradient(circle at 18% 20%, rgba(255, 178, 187, 0.12), transparent 52%),
-        radial-gradient(circle at 82% 78%, rgba(139, 62, 75, 0.22), transparent 55%),
-        radial-gradient(rgba(255, 178, 187, 0.09) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 22px 22px;
-      border-color: rgba(255, 178, 187, 0.18);
+    .sp-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0;
+    }
+    @media (max-width: 860px) {
+      .sp-grid { grid-template-columns: 1fr; }
     }
 
-    .polaroid-card {
-      position: absolute;
-      left: var(--px, 12%);
-      top: var(--py, 12%);
-      width: 205px;
-      height: 256px;
-      padding: 0;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      perspective: 1100px;
-      transform: rotate(var(--rot, 0deg)) scale(1);
-      transition:
-        left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.5s ease;
-      text-align: left;
+    .starry-sky-wrap {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 0%, #2B1638 0%, #140B1F 56%, #0B0612 100%);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .polaroid-card:hover {
-      transform: rotate(0deg) translateY(-6px) scale(1.04);
+    #starry-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
     }
-    .polaroid-card.is-waiting {
-      opacity: 0;
+    .starry-top-bar {
+      position: absolute; top: 14px; left: 16px; right: 16px; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       pointer-events: none;
-      transform: translateY(-75px) rotate(calc(var(--rot, 0deg) * 1.8)) scale(1.12);
     }
-    .polaroid-card.is-dropped {
-      opacity: 1;
-      pointer-events: auto;
+    .starry-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(14, 8, 22, 0.66);
+      border: 1px solid rgba(255, 198, 206, 0.24);
+      backdrop-filter: blur(8px);
+      color: #FFE8EC; font-size: 11px; letter-spacing: 0.04em;
+    }
+    .starry-wish-card {
+      position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 5;
+      padding: 13px 16px; border-radius: 16px;
+      background: rgba(20, 10, 28, 0.76);
+      border: 1px solid rgba(255, 178, 187, 0.26);
+      backdrop-filter: blur(12px);
+      color: #FFF4F6; pointer-events: none;
     }
 
-    .polaroid-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .polaroid-card.is-flipped .polaroid-inner {
-      transform: rotateY(180deg);
-    }
-
-    .polaroid-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 6px;
-      background: #FFFDFB;
-      border: 1px solid rgba(139, 62, 75, 0.16);
-      box-shadow: 0 14px 32px rgba(54, 18, 28, 0.16), 0 2px 6px rgba(54, 18, 28, 0.08);
-      padding: 10px 10px 12px;
+    /* Panel Kontrol Ala Spotify */
+    .sp-panel {
+      padding: 24px 24px 22px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(180deg, rgba(255, 178, 187, 0.06) 0%, rgba(12, 7, 14, 0.45) 100%);
+      border-left: 1px solid rgba(255, 178, 187, 0.14);
     }
-    html.dark .polaroid-face {
-      background: #27181E;
-      border-color: rgba(255, 178, 187, 0.22);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
-    }
-
-    .polaroid-photo-wrap {
-      position: relative;
-      width: 100%;
-      flex: 1;
-      border-radius: 3px;
-      overflow: hidden;
-      background: #F4E6E8;
-    }
-    .polaroid-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    .polaroid-num {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: rgba(24, 10, 14, 0.58);
-      color: #FFF0F1;
-      backdrop-filter: blur(4px);
-    }
-    .polaroid-foot {
-      padding-top: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      text-align: center;
-    }
-    .polaroid-cap {
-      font-size: 13.5px;
-      line-height: 1.25;
-      color: #3D1D24;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    html.dark .polaroid-cap { color: #FCE8EC; }
-    .polaroid-flip-hint {
-      font-size: 9.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #9A5C67;
-    }
-    html.dark .polaroid-flip-hint { color: #E4A8B2; }
-
-    .polaroid-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(155deg, #FFF7F8 0%, #FDECEF 100%);
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 18px 15px;
-      gap: 8px;
-    }
-    html.dark .polaroid-back {
-      background: linear-gradient(155deg, #2D1820 0%, #1F1116 100%);
-    }
-    .polaroid-back-tag {
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #8B3E4B;
-    }
-    html.dark .polaroid-back-tag { color: #FFB2BB; }
-    .polaroid-back-title {
-      font-size: 16px;
-      line-height: 1.25;
-      color: #3D1D24;
-      margin: 0;
-    }
-    html.dark .polaroid-back-title { color: #FFF0F1; }
-    .polaroid-back-rule {
-      width: 36px;
-      height: 1.5px;
-      border-radius: 999px;
-      background: rgba(139, 62, 75, 0.35);
-    }
-    .polaroid-back-text {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #5C3840;
-      margin: 0;
-    }
-    html.dark .polaroid-back-text { color: #EBD2D7; }
-    .polaroid-back-heart {
-      font-size: 18px;
-      color: #8B3E4B;
-      margin-top: 4px;
-    }
-    html.dark .polaroid-back-heart { color: #FFB2BB; }
-
-    /* Mobile: Grid 2 kolom miring rapi agar semua polaroid mudah diketuk */
-    @media (max-width: 640px) {
-      .polaroid-board {
-        min-height: 360px;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-        padding: 16px 12px;
-        align-items: start;
-      }
-      .polaroid-card {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: 100%;
-        height: 224px;
-        transform: rotate(calc(var(--rot, 0deg) * 0.45));
-      }
-      .polaroid-card:last-child {
-        grid-column: 1 / -1;
-        width: 66%;
-        margin: 0 auto;
-      }
-      .polaroid-card:hover {
-        transform: rotate(0deg) scale(1.02);
-      }
-      .polaroid-card.is-waiting {
-        transform: translateY(-28px) scale(0.92);
-      }
+    @media (max-width: 860px) {
+      .sp-panel { border-left: none; border-top: 1px solid rgba(255, 178, 187, 0.14); padding: 20px 18px 22px; }
+      .starry-sky-wrap { min-height: 360px; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .polaroid-card, .polaroid-inner { transition: none !important; }
+    .sp-header-mini {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255, 214, 222, 0.72);
+    }
+    .sp-eq {
+      display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px;
+    }
+    .sp-eq span {
+      width: 2.5px; height: 4px; border-radius: 99px; background: #1ED760;
+      transition: height 0.2s ease;
+    }
+    .sp-eq.is-playing span:nth-child(1) { animation: sp-bar 0.75s ease-in-out infinite; }
+    .sp-eq.is-playing span:nth-child(2) { animation: sp-bar 0.55s ease-in-out 0.15s infinite; }
+    .sp-eq.is-playing span:nth-child(3) { animation: sp-bar 0.85s ease-in-out 0.3s infinite; }
+    .sp-eq.is-playing span:nth-child(4) { animation: sp-bar 0.65s ease-in-out 0.1s infinite; }
+    @keyframes sp-bar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .sp-track-row {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .sp-cover {
+      position: relative; width: 64px; height: 64px; border-radius: 12px;
+      overflow: hidden; flex-shrink: 0;
+      border: 1px solid rgba(255, 178, 187, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .sp-cover.is-playing {
+      box-shadow: 0 10px 30px rgba(255, 148, 168, 0.36);
+      transform: scale(1.03);
+    }
+    .sp-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sp-track-meta { min-width: 0; flex: 1; }
+    .sp-track-title {
+      font-size: 18px; line-height: 1.25; color: #FFFFFF; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sp-track-artist {
+      font-size: 13px; color: rgba(255, 218, 224, 0.76); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sp-like-btn {
+      width: 38px; height: 38px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: rgba(255, 224, 230, 0.72); background: transparent; border: none;
+      cursor: pointer; transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .sp-like-btn:hover { color: #FFFFFF; transform: scale(1.08); }
+    .sp-like-btn.is-liked { color: #1ED760; transform: scale(1.14); }
+    .sp-like-btn.is-liked .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 500; }
+
+    /* Seekbar Ala Spotify */
+    .sp-seek-wrap { display: flex; flex-direction: column; gap: 7px; }
+    .sp-seekbar {
+      position: relative; width: 100%; height: 18px;
+      display: flex; align-items: center; cursor: pointer;
+    }
+    .sp-seek-track {
+      width: 100%; height: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2); overflow: visible; position: relative;
+    }
+    .sp-seek-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #FFB2BB, #1ED760);
+      position: relative; transition: width 0.1s linear;
+    }
+    .sp-seek-fill::after {
+      content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+      width: 12px; height: 12px; border-radius: 999px; background: #FFFFFF;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
+    }
+    .sp-times {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: rgba(255, 220, 226, 0.7); font-variant-numeric: tabular-nums;
+    }
+
+    /* Tombol Transport Spotify */
+    .sp-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sp-ctrl-btn {
+      position: relative; width: 40px; height: 40px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: rgba(255, 232, 236, 0.78); background: transparent; border: none;
+      cursor: pointer; transition: color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+    .sp-ctrl-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+    .sp-ctrl-btn:active { transform: scale(0.92); }
+    .sp-ctrl-btn.is-active { color: #1ED760; }
+    .sp-ctrl-btn.is-active::after {
+      content: ''; position: absolute; bottom: 4px; width: 4px; height: 4px;
+      border-radius: 999px; background: #1ED760;
+    }
+    .sp-play-btn {
+      width: 58px; height: 58px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #FFFFFF; color: #140B16; border: none; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+    .sp-play-btn:hover { transform: scale(1.06); background: #FFF0F3; }
+    .sp-play-btn:active { transform: scale(0.95); }
+
+    /* Chip Pilih Bintang Harapan (01..07) */
+    .sp-chips-row {
+      display: flex; flex-direction: column; gap: 8px;
+      padding-top: 12px; border-top: 1px solid rgba(255, 178, 187, 0.14);
+    }
+    .sp-chips-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: rgba(255, 218, 224, 0.72);
+    }
+    .sp-wish-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sp-wish-chip {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 178, 187, 0.2);
+      color: rgba(255, 232, 236, 0.82); cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sp-wish-chip:hover { background: rgba(255, 178, 187, 0.2); color: #FFFFFF; }
+    .sp-wish-chip.is-opened { border-color: rgba(255, 178, 187, 0.55); color: #FFD6DC; }
+    .sp-wish-chip.is-active {
+      background: #FFB2BB; border-color: #FFB2BB; color: #260B14; font-weight: 600;
     }
   </style>
 </head>
@@ -1154,7 +1134,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#ruang-spesial" class="mobile-nav-link rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-3 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Ruang Kecil</a>
           <a href="#bucket-list" class="mobile-nav-link rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-3 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Bucket List</a>
           <a href="#hitung-mundur" id="replay-intro-mobile" class="mobile-nav-link rounded-md border border-light-outline-variant bg-light-surface-container-low/75 px-3 py-2 font-label text-label-sm text-light-primary hover:bg-light-surface-container">Hitung Mundur</a>
-          <a href="#polaroid-kenangan" class="mobile-nav-link col-span-2 rounded-md border border-light-primary/35 bg-light-secondary-container/55 px-3 py-2 font-label text-label-sm text-light-primary hover:bg-light-secondary-container text-center">Tumpukan Polaroid ♪</a>
+          <a href="#langit-harapan" class="mobile-nav-link col-span-2 rounded-md border border-light-primary/35 bg-light-secondary-container/55 px-3 py-2 font-label text-label-sm text-light-primary hover:bg-light-secondary-container text-center">Langit &amp; Bintang Harapan ✦</a>
         </div>
       </div>
     </header>
@@ -1186,9 +1166,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-lg">Putar film kenangan</span>
               </button>
 
-              <a href="#polaroid-kenangan" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-primary/40 bg-light-surface-container-lowest/90 text-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-secondary-container/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
-                <span data-design-text-token="label-lg">Polaroid ♪</span>
+              <a href="#langit-harapan" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-primary/40 bg-light-surface-container-lowest/90 text-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-secondary-container/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Langit Harapan</span>
               </a>
 
               <!-- COMPONENT: button-secondary -->
@@ -1304,44 +1284,98 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Tumpukan Polaroid Interaktif Section -->
-      <section id="polaroid-kenangan" class="max-w-5xl mx-auto px-page-margin pb-gutter-xl md:pb-section">
-        <audio id="polaroid-audio" src="assets/lagu-highlight.mp3" preload="auto"></audio>
-        <div class="scroll-reveal rounded-lg bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-widest">Polaroid Musik • 00:39</span>
-              <h2 class="font-headline text-headline-lg text-light-on-surface">Tumpukan Polaroid Interaktif</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Putar lagunya untuk melihat polaroid jatuh satu per satu mengikuti irama, lalu ketuk foto mana saja untuk membaliknya dan membaca catatan kecil di belakangnya.</p>
+      <!-- Langit Malam & Bintang Harapan Section (Spotify Now Playing Style) -->
+      <section id="langit-harapan" class="max-w-5xl mx-auto px-page-margin pb-gutter-xl md:pb-section">
+        <audio id="starry-audio" src="assets/lagu-spesial.mp3" preload="auto"></audio>
+        <div class="scroll-reveal sp-card">
+          <div class="sp-grid">
+            <!-- Kiri / Atas: Live Spotify Canvas (Langit Malam & 7 Bintang Harapan) -->
+            <div id="starry-wrap" class="starry-sky-wrap">
+              <canvas id="starry-canvas" aria-label="Kanvas langit malam interaktif dengan 7 bintang harapan"></canvas>
+              <div class="starry-top-bar">
+                <span class="starry-pill font-mono">
+                  <span class="w-2 h-2 rounded-full bg-[#1ED760] shadow-[0_0_8px_#1ED760]"></span>
+                  <span>CANVAS • LANGIT MALAM</span>
+                </span>
+                <span id="starry-count" class="starry-pill font-mono">0 / 7 bintang</span>
+              </div>
+              <div class="starry-wish-card">
+                <span id="starry-wish-tag" class="block font-mono text-[10px] uppercase tracking-widest text-[#FFB2BB]">Rasi Bintang Harapan</span>
+                <h3 id="starry-wish-title" class="font-headline italic text-title-md sm:text-title-lg text-[#FFF5F7] mt-0.5">Ketuk bintang terang di langit malam</h3>
+                <p id="starry-wish-text" class="font-body text-body-sm text-[#EAD4DA] mt-1 leading-relaxed">Setiap bintang menyimpan satu doa &amp; harapan kecil untuk Princes Tytha. Ketuk langit kosong untuk bintang jatuh.</p>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button id="polaroid-play-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-md hover:bg-light-primary-container transition-colors">
-                <span id="polaroid-play-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
-                <span id="polaroid-play-label">Putar &amp; jatuhkan polaroid</span>
-              </button>
-              <button id="polaroid-shuffle-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shuffle</span>
-                <span>Acak</span>
-              </button>
-              <button id="polaroid-show-all" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors">
-                <span>Tampilkan semua</span>
-              </button>
+
+            <!-- Kanan / Bawah: Kontrol Pemutar Ala Spotify -->
+            <div class="sp-panel">
+              <div class="sp-header-mini font-mono">
+                <span>DIPUTAR DARI KENANGAN</span>
+                <div class="flex items-center gap-2">
+                  <div id="starry-eq" class="sp-eq" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <button id="starry-mute-btn" type="button" class="text-white/75 hover:text-white transition-colors" aria-label="Bisukan suara" title="Bisukan / nyalakan suara">
+                    <span class="material-symbols-outlined" style="font-size:19px" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Info Lagu & Cover -->
+              <div class="sp-track-row">
+                <div id="starry-cover-wrap" class="sp-cover">
+                  <img src="assets/potret-favorit.webp" alt="Sampul lagu Langit Malam untuk Princes Tytha">
+                </div>
+                <div class="sp-track-meta">
+                  <h2 class="sp-track-title font-headline">Langit Malam &amp; Harapan</h2>
+                  <p class="sp-track-artist font-body">Untuk Princes Tytha • Edisi Spesial</p>
+                </div>
+                <button id="starry-like-btn" type="button" class="sp-like-btn" aria-label="Sukai lagu ini" aria-pressed="false" title="Sukai">
+                  <span class="material-symbols-outlined" style="font-size:24px" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+
+              <!-- Seekbar Interaktif -->
+              <div class="sp-seek-wrap">
+                <div id="starry-seekbar" class="sp-seekbar" role="slider" aria-label="Posisi lagu">
+                  <div class="sp-seek-track">
+                    <div id="starry-progress-fill" class="sp-seek-fill"></div>
+                  </div>
+                </div>
+                <div class="sp-times font-mono">
+                  <span id="starry-time-cur">0:00</span>
+                  <span id="starry-time-tot">0:42</span>
+                </div>
+              </div>
+
+              <!-- Tombol Kontrol Utama Ala Spotify -->
+              <div class="sp-controls">
+                <button id="starry-shoot-btn" type="button" class="sp-ctrl-btn" aria-label="Luncurkan bintang jatuh" title="Bintang jatuh">
+                  <span class="material-symbols-outlined" style="font-size:21px" aria-hidden="true">auto_awesome</span>
+                </button>
+                <button id="starry-prev-btn" type="button" class="sp-ctrl-btn" aria-label="Bintang harapan sebelumnya" title="Harapan sebelumnya">
+                  <span class="material-symbols-outlined" style="font-size:28px" aria-hidden="true">skip_previous</span>
+                </button>
+                <button id="starry-play-btn" type="button" class="sp-play-btn" aria-label="Putar lagu">
+                  <span id="starry-play-icon" class="material-symbols-outlined" style="font-size:32px" aria-hidden="true">play_arrow</span>
+                </button>
+                <button id="starry-next-btn" type="button" class="sp-ctrl-btn" aria-label="Bintang harapan berikutnya" title="Harapan berikutnya">
+                  <span class="material-symbols-outlined" style="font-size:28px" aria-hidden="true">skip_next</span>
+                </button>
+                <button id="starry-loop-btn" type="button" class="sp-ctrl-btn" aria-label="Ulangi lagu" aria-pressed="false" title="Ulangi terus">
+                  <span class="material-symbols-outlined" style="font-size:21px" aria-hidden="true">repeat</span>
+                </button>
+              </div>
+
+              <!-- Daftar Bintang Harapan (Quick Jump) -->
+              <div class="sp-chips-row">
+                <div class="sp-chips-head font-mono">
+                  <span>PILIH BINTANG HARAPAN</span>
+                  <span>7 PESAN</span>
+                </div>
+                <div id="starry-wish-chips" class="sp-wish-chips"></div>
+              </div>
             </div>
           </div>
-
-          <!-- Progress Bar Lagu 39 Detik -->
-          <div class="flex flex-col gap-1.5">
-            <div class="w-full h-1.5 rounded-full bg-light-outline-variant/50 overflow-hidden">
-              <div id="polaroid-progress-fill" class="h-full w-0 rounded-full bg-light-primary transition-[width] duration-150"></div>
-            </div>
-            <div class="flex items-center justify-between gap-2 font-mono text-mono-sm text-light-on-surface-variant">
-              <span id="polaroid-status" class="truncate">Ketuk polaroid mana saja untuk melihat catatan di baliknya.</span>
-              <span id="polaroid-time" class="shrink-0 tabular-nums">00:00 / 00:39</span>
-            </div>
-          </div>
-
-          <!-- Meja Tumpukan Polaroid -->
-          <div id="polaroid-stage" class="polaroid-board" aria-label="Meja tumpukan polaroid interaktif"></div>
         </div>
       </section>
 
@@ -2856,7 +2890,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="assets/ambient-bg.js"></script>
   <script src="assets/cinematic.js"></script>
   <script src="assets/cinematic.js?v=2"></script>
-  <script src="assets/polaroid.js"></script>
+  <script src="assets/starry-sky.js"></script>
 
 
 </body></html>
