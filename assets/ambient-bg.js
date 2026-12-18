@@ -156,14 +156,23 @@
     return topFade * bottomFade;
   }
 
+  var cineOverlay = document.getElementById('cine-overlay');
+  var introOverlayEl = document.getElementById('intro-overlay');
+
   function renderFrame(now) {
+    var introVisible = introOverlayEl && !introOverlayEl.classList.contains('hidden');
+    if (document.hidden || introVisible || (cineOverlay && cineOverlay.classList.contains('is-open'))) {
+      lastTime = 0;
+      if (!reducedMotion) rafId = window.requestAnimationFrame(renderFrame);
+      return;
+    }
     if (!lastTime) lastTime = now;
     var dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
     var t = now / 1000;
 
-    pointerX += (targetPointerX - pointerX) * 0.04;
-    pointerY += (targetPointerY - pointerY) * 0.04;
+    pointerX += (targetPointerX - pointerX) * Math.min(1, 3.2 * dt);
+    pointerY += (targetPointerY - pointerY) * Math.min(1, 3.2 * dt);
     var pxOffset = (pointerX - 0.5) * 28;
     var pyOffset = (pointerY - 0.5) * 18;
 
