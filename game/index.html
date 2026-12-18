@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Petualangan Aether — Game Platformer Ala Mario Bros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD Bar -->
+    <header class="hud-top">
+      <div class="hud-brand">
+        <button id="btn-levels" class="icon-pill" type="button" title="Pilih Level">
+          <span>☰</span>
+          <span id="hud-level-badge">World 1-1</span>
+        </button>
+        <div class="hud-title-wrap">
+          <h1 id="hud-level-name">Padang Fajar</h1>
+          <span id="hud-world-sub" class="mono-tag">Petualangan Negeri Awan</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill hearts-pill" id="hud-hearts" title="Nyawa">♥♥♥</div>
+        <div class="stat-pill coins-pill" id="hud-coins" title="Koin">🪙 0</div>
+        <div class="stat-pill stars-pill" id="hud-stars" title="Bintang Rahasia">★ 0/3</div>
+        <button id="btn-restart" class="icon-btn" type="button" title="Ulang Level (R)" aria-label="Ulang Level">↺</button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Suara" aria-label="Suara">🔊</button>
+        <button id="btn-story" class="icon-btn" type="button" title="Baca Cerita" aria-label="Cerita">📖</button>
+      </div>
+    </header>
+
+    <!-- Main Side-Scrolling Canvas Stage -->
+    <main class="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Desktop Controls Hint -->
+      <div id="hint-pill" class="hint-pill">
+        <strong>WASD / Panah</strong> untuk lari &amp; lompat • Sundul blok <strong>?</strong> • Injak musuh dari atas!
+      </div>
+
+      <!-- Mobile Virtual Analog & Jump Controls -->
+      <div id="touch-controls" class="touch-controls" aria-label="Kontrol sentuh">
+        <div id="analog-base" class="analog-base" role="slider" aria-label="Analog gerak kiri kanan">
+          <div class="analog-ring"></div>
+          <div id="analog-knob" class="analog-knob"></div>
+        </div>
+        <button id="btn-jump" class="jump-btn" type="button" aria-label="Lompat">
+          <span class="jump-arrow">↑</span>
+          <span class="jump-text">JUMP</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Story & Chapter Intro Modal -->
+  <div id="story-modal" class="modal-backdrop is-open" role="dialog" aria-modal="true" aria-labelledby="story-title">
+    <div class="modal-card">
+      <span id="story-chapter" class="modal-eyebrow">WORLD 1-1 • NEGERI AWAN</span>
+      <h2 id="story-title" class="modal-title">Padang Fajar</h2>
+      <div class="modal-rule"></div>
+      <p id="story-text" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="story-start-btn" class="primary-btn" type="button">Mulai Petualangan ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal -->
+  <div id="win-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <span id="win-eyebrow" class="modal-eyebrow">STAGE CLEAR!</span>
+      <h2 id="win-title" class="modal-title">Level Selesai</h2>
+      <div id="win-stars" class="win-stars">★★★</div>
+      <div id="win-score-line" class="win-score mono-tag">Koin: 0 • Skor: 0</div>
+      <p id="win-epilogue" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="win-replay-btn" class="ghost-btn" type="button">↺ Ulangi</button>
+        <button id="win-next-btn" class="primary-btn" type="button">Level Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="go-title">
+    <div class="modal-card">
+      <span class="modal-eyebrow" style="color:#ff758f;">YAH, NYAWA HABIS!</span>
+      <h2 id="go-title" class="modal-title">Coba Lagi Yuk</h2>
+      <div class="modal-rule"></div>
+      <p class="modal-body">Aether terjatuh atau terkena musuh. Jangan menyerah — lompati rintangan &amp; injak musuh dari atas!</p>
+      <div class="modal-actions">
+        <button id="go-retry-btn" class="primary-btn" type="button">↺ Main Ulang Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Selector Modal -->
+  <div id="levels-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-head-row">
+        <div>
+          <span class="modal-eyebrow">PETA DUNIA</span>
+          <h2 id="levels-title" class="modal-title">Pilih Level (World 1–6)</h2>
+        </div>
+        <button id="levels-close-btn" class="icon-btn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div id="levels-grid" class="levels-grid"></div>
+      <div class="modal-foot-note">Total Bintang Rahasia: <strong id="total-stars-label">0 / 18</strong> ★</div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -2477,8 +2477,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // Kotak Balas Surat (AJAX ke MySQL, fallback localStorage untuk Vercel/statis)
-      var isStaticHost = window.location.protocol === 'file:' || window.location.pathname.indexOf('.html') !== -1 || window.location.hostname.indexOf('vercel.app') !== -1;
+      // Kotak Balas Surat (AJAX ke MySQL di Laragon, atau /api/data Upstash Redis di Vercel)
+      var isVercelHost = window.location.hostname.indexOf('vercel.app') !== -1;
+      var isStaticHost = !isVercelHost && (window.location.protocol === 'file:' || window.location.pathname.indexOf('.html') !== -1);
+
+      function vercelPost(payload) {
+        return fetch('/api/data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (res) { if (!res.ok) throw new Error('HTTP'); return res.json(); });
+      }
       var balasanForm = document.getElementById('balasan-form');
       var balasanListEl = document.getElementById('balasan-list');
       var balasanStatus = document.getElementById('balasan-status');
@@ -2531,6 +2540,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (typeof window.spawnAmbientBurst === 'function') {
               window.spawnAmbientBurst(window.innerWidth / 2, window.innerHeight / 2, 16);
             }
+          }
+
+          if (isVercelHost) {
+            vercelPost({
+              action: 'kirim_balasan',
+              nama: (namaInput && namaInput.value.trim()) || 'Princes Tytha',
+              pesan: pesanInput.value.trim()
+            })
+            .then(function (data) {
+              if (!data || !data.ok || !data.item) throw new Error('Gagal');
+              finishBalasan(data.item);
+            })
+            .catch(function () {
+              if (balasanStatus) balasanStatus.textContent = 'Gagal menyimpan ke server, coba lagi ya.';
+            })
+            .finally(function () {
+              if (balasanSubmit) balasanSubmit.disabled = false;
+            });
+            return;
           }
 
           if (isStaticHost) {
@@ -2745,6 +2773,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function tambahTabungan(jumlah, originEl) {
         if (!jumlah || jumlah <= 0) return;
+        if (isVercelHost) {
+          if (ipadStatusEl) ipadStatusEl.textContent = 'Menyimpan...';
+          vercelPost({ action: 'tambah_tabungan', jumlah: jumlah })
+            .then(function (data) {
+              if (!data || !data.ok) throw new Error('Gagal');
+              applyIpadUI(data.terkumpul, data.target, jumlah, originEl);
+            })
+            .catch(function () {
+              if (ipadStatusEl) ipadStatusEl.textContent = 'Gagal menyimpan tabungan.';
+            });
+          return;
+        }
         if (isStaticHost) {
           ipadLocalVal += jumlah;
           try { localStorage.setItem('kenangan-ipad', String(ipadLocalVal)); } catch (e) {}
@@ -2921,6 +2961,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.addEventListener('click', function () {
           var id = btn.getAttribute('data-bucket-id');
           if (!id) return;
+          if (isVercelHost) {
+            var optimistic = btn.getAttribute('data-bucket-done') !== '1';
+            setBucketBtnState(btn, optimistic, true);
+            vercelPost({ action: 'toggle_bucket', id: id })
+              .then(function (data) {
+                if (data && data.ok) setBucketBtnState(btn, data.selesai === 1, false);
+              })
+              .catch(function () {});
+            return;
+          }
           if (isStaticHost) {
             var nextDone = btn.getAttribute('data-bucket-done') !== '1';
             setBucketBtnState(btn, nextDone, true);
@@ -2967,6 +3017,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           e.preventDefault();
           var val = bucketInput ? bucketInput.value.trim() : '';
           if (!val) return;
+          if (isVercelHost) {
+            vercelPost({ action: 'tambah_bucket', judul: val })
+              .then(function (data) {
+                if (!data || !data.ok || !data.item) return;
+                bucketItemsEl.appendChild(createBucketBtn(data.item));
+                bucketInput.value = '';
+                updateBucketCount();
+              })
+              .catch(function () {});
+            return;
+          }
           if (isStaticHost) {
             bucketItemsEl.appendChild(createBucketBtn({ id: Date.now(), judul: val, selesai: 0 }));
             bucketInput.value = '';
@@ -2993,6 +3054,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             updateBucketCount();
           });
         });
+      }
+
+      // Muat data live dari Upstash Redis (kenangan-db) saat dibuka di Vercel
+      if (isVercelHost) {
+        fetch('/api/data')
+          .then(function (res) { if (!res.ok) throw new Error('HTTP'); return res.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) return;
+            if (Array.isArray(data.balasan) && data.balasan.length && balasanListEl) {
+              data.balasan.slice().reverse().forEach(prependBalasanCard);
+            }
+            if (data.ipad && typeof data.ipad.terkumpul === 'number') {
+              applyIpadUI(data.ipad.terkumpul, data.ipad.target || ipadTargetVal, 0, null);
+            }
+            if (Array.isArray(data.bucket) && data.bucket.length && bucketItemsEl) {
+              bucketItemsEl.innerHTML = '';
+              data.bucket.forEach(function (it) { bucketItemsEl.appendChild(createBucketBtn(it)); });
+              updateBucketCount();
+            }
+          })
+          .catch(function () {});
       }
 
       // Menu Navigasi Cepat untuk HP
